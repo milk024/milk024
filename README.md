@@ -1,0 +1,69 @@
+<div align="center">
+
+### SA · SI · DevOps Engineer
+
+# 아키텍처를 설계하고,<br>팀과 함께 결과를 만들어가는 사람
+
+[![Portfolio](https://img.shields.io/badge/Portfolio-yjh--personal.cloud-c8a26e?style=for-the-badge)](https://yjh-personal.cloud)
+[![TIMOA](https://img.shields.io/badge/Org-TIMOA--MAIN-24292f?style=for-the-badge&logo=github)](https://github.com/TIMOA-MAIN)
+
+</div>
+
+---
+
+## 기술
+
+| 영역 | 스택 |
+|---|---|
+| **Platform** | ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?logo=kubernetes&logoColor=white) ![Helm](https://img.shields.io/badge/Helm-0F1689?logo=helm&logoColor=white) ![Calico](https://img.shields.io/badge/Calico-FB8C00) ![MetalLB](https://img.shields.io/badge/MetalLB-1E6AA8) ![Envoy](https://img.shields.io/badge/Envoy_Gateway-AC6199?logo=envoyproxy&logoColor=white) ![KServe](https://img.shields.io/badge/KServe-4A6FA5) ![vLLM](https://img.shields.io/badge/vLLM-30A2FF) |
+| **Delivery** | ![Jenkins](https://img.shields.io/badge/Jenkins-D24939?logo=jenkins&logoColor=white) ![ArgoCD](https://img.shields.io/badge/Argo_CD-EF7B4D?logo=argo&logoColor=white) ![Gitea](https://img.shields.io/badge/Gitea-609926?logo=gitea&logoColor=white) ![Terraform](https://img.shields.io/badge/Terraform-844FBA?logo=terraform&logoColor=white) |
+| **Observability** | ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?logo=prometheus&logoColor=white) ![Alertmanager](https://img.shields.io/badge/Alertmanager-E6522C) ![DCGM](https://img.shields.io/badge/dcgm--exporter-76B900?logo=nvidia&logoColor=white) |
+| **Application** | ![Node.js](https://img.shields.io/badge/Node.js-5FA04E?logo=nodedotjs&logoColor=white) ![React](https://img.shields.io/badge/React-087EA4?logo=react&logoColor=white) ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?logo=springboot&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white) ![Electron](https://img.shields.io/badge/Electron-47848F?logo=electron&logoColor=white) |
+| **Data** | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white) ![MS SQL](https://img.shields.io/badge/MS_SQL-CC2927) ![S3](https://img.shields.io/badge/AWS_S3-569A31?logo=amazons3&logoColor=white) |
+| **Cloud** | ![AWS](https://img.shields.io/badge/AWS-232F3E?logo=amazonwebservices&logoColor=white) ![Azure](https://img.shields.io/badge/Azure-0078D4) |
+| **Method** | `SSOT` `Contract` `HLD/LLD` `TDD/BDD` `ADR` `SLA` `RTO/RPO` |
+
+## 프로젝트
+
+### GPU 기반 Kubernetes 인프라 구축·운영 · 2026.06 – 운영 중
+> 대학혁신지원사업 · AI 문서작성 RAG 시스템과 API 가상 키 발급 시스템이 올라가는 클러스터 · **인프라 총괄 (Admin)**
+
+- 128 thread · 512 GB · L40S ×4, kubeadm 이후 네트워크·배포·관측성·권한·개발자 환경 직접 구축
+- CI/CD를 GitOps로 재구성 (Jenkins + Kaniko → ArgoCD) — 자동 배포 269회, 성공률 93%, push→배포 중앙값 **38초**
+- CI 실패율 **13.0% → 2.2%** · 요약 API 응답 **55초 → 5초** · GPU 드라이버 재시작 **219회 → 0회**
+- 권한 체계를 Terraform 코드로 전환 (import 후 plan 차이 0건)
+
+[`deploy-infra`](https://github.com/milk024/deploy-infra) · [`k8s-terraform-role`](https://github.com/milk024/k8s-terraform-role) · [`k8s-manager`](https://github.com/milk024/k8s-manager) · [`k8s-monitoring-web`](https://github.com/milk024/k8s-monitoring-web) · [`admin-manager`](https://github.com/milk024/admin-manager)
+
+### CMYK Grayspot Detection System · 2026.03 – 2026.06
+> HP 산학협력 · 인쇄물 Grayspot 결함을 C/M/Y/K × Level 0–5로 분류하는 AI 탐지 시스템 · **R2 Model & Training · SA**
+
+- SimCLR 대조 학습 사전학습 → 지도 분류 전이의 2단계 학습 구조 설계·구현 (PyTorch)
+- PRD → SSOT → Contract → BDD → TDD → Code로 이어지는 설계 문서 연쇄 체계를 ADR로 공식화 (설계 문서 46건)
+
+### T.I.M.O.A 코딩 협업 플랫폼 · 2025.06 – 2025.12
+> VS Live Share, Notion, Slack, Discord를 하나로 묶은 실시간 협업 데스크탑 앱 · **Team Leader · SA · SI**
+
+- 7개 서버로 분리한 MSA 구조, 서버 간 Contract 사전 정의로 병렬 개발
+- CRDT(Y.js) 동시 편집 **100명**, MediaSoup SFU 음성 통화 **50명** 동시 접속 테스트 통과
+
+[`TIMOA-MAIN`](https://github.com/TIMOA-MAIN) · 13 저장소 · ADR 15건
+
+## 자격
+
+![AWS SAA](https://img.shields.io/badge/AWS_Certified-Solutions_Architect_Associate-FF9900?logo=amazonwebservices&logoColor=white)
+![AZ-900](https://img.shields.io/badge/Microsoft-Azure_Fundamentals_(AZ--900)-0078D4)
+
+## 이력
+
+- **우송대학교** AI·빅데이터학과 · 2021.03 – 2027.03 (졸업 예정)
+- **우송비트 고급 과정 41기** · 비트교육센터 · 2025.03 – 2025.08 (수료)
+- **비트 클라우드 6기** · 베스핀글로벌 · 2026.07 – 2027.01 (수강 중)
+
+---
+
+<div align="center">
+
+**자세한 내용은 → [yjh-personal.cloud](https://yjh-personal.cloud)**
+
+</div>
