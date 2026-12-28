@@ -38,6 +38,20 @@
 
 [`deploy-infra`](https://github.com/milk024/deploy-infra) · [`k8s-terraform-role`](https://github.com/milk024/k8s-terraform-role) · [`k8s-manager`](https://github.com/milk024/k8s-manager) · [`k8s-monitoring-web`](https://github.com/milk024/k8s-monitoring-web) · [`admin-manager`](https://github.com/milk024/admin-manager) · [`deploy-rag`](https://github.com/milk024/deploy-rag) · [`deploy-vkey`](https://github.com/milk024/deploy-vkey)
 
+### EC2 3-Tier에서 EKS GitOps · 멀티클라우드까지 · 2026.10 – 진행 중
+> 비트 클라우드 6기 AWS 3팀 · 같은 서비스를 EC2 → 컨테이너 → Kubernetes → EKS + Azure DR로 세 단계에 걸쳐 고도화 · **팀장 · GitOps/FinOps**
+
+- **① 중간 (팀)** EC2 + ASG 3-Tier · 피크 **541.7 RPS** 유지 중 WAS·WEB·DB·AZ 장애 순차 주입 시험 직접 수행 — p95 256ms · RPO 0 · 실패율 **54.2% → 1.23%** 개선
+- **② 개인** 로컬 → Docker → kubeadm → EKS Auto Mode 4단계 이전, 같은 S1–S9 시나리오로 모두 통과 · ADR 24건 · 트러블슈팅 23건
+- **③ 최종 (팀)** 전체 구조 설계 · Route 53 → NLB → Envoy Gateway → WEB · WAS → RDS Proxy (IAM 인증) → RDS Multi-AZ
+  - CI/CD · GitOps 구축 완료: web · was CI (테스트 · Trivy · GHCR → ECR · ACR, OIDC) → `aws-3-deploy` image.tag 커밋 → ArgoCD App of Apps · sync-wave
+  - Redis (Spring Session) · External Secrets · NodePool 분리 (워크로드 AZ a · b, 모니터링 AZ c)
+  - 모니터링 (팀): kube-prometheus-stack (Prometheus · Grafana · Alertmanager → Slack) · Fluent Bit → Loki (S3)
+  - Terraform AWS · Azure 6개 스택 state 분리, PR plan → 승인 → Actions apply · 인프라 저장소 커밋 약 **80%** 본인
+  - Azure AKS DR (Pilot Light) 구축 중, RTO/RPO는 목표로 설계
+
+[`kdt-6-aws-3`](https://github.com/kdt-6-aws-3) · [`aws-3-terraform`](https://github.com/aws-3-final-project/aws-3-terraform) · [`aws-3-deploy`](https://github.com/aws-3-final-project/aws-3-deploy) · [`aws-3-was`](https://github.com/aws-3-final-project/aws-3-was) · [`aws-3-web`](https://github.com/aws-3-final-project/aws-3-web)
+
 ### CMYK Grayspot Detection System · 2026.03 – 2026.06
 > HP 산학협력 · 인쇄물 Grayspot 결함을 C/M/Y/K × Level 0–5로 분류하는 AI 탐지 시스템 · **R2 Model & Training · SA**
 
