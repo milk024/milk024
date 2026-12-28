@@ -50,7 +50,7 @@
   - Terraform AWS · Azure 6개 스택 state 분리, PR plan → 승인 → Actions apply · 브랜치 전략 · CODEOWNERS 직접 수립
   - Azure AKS DR (Pilot Light) 구축 중, RTO/RPO는 목표로 설계
 
-[`kdt-6-aws-3`](https://github.com/kdt-6-aws-3) · [`aws-3-terraform`](https://github.com/aws-3-final-project/aws-3-terraform) · [`aws-3-deploy`](https://github.com/aws-3-final-project/aws-3-deploy) · [`aws-3-was`](https://github.com/aws-3-final-project/aws-3-was) · [`aws-3-web`](https://github.com/aws-3-final-project/aws-3-web)
+[`kdt-6-aws-3`](https://github.com/kdt-6-aws-3) (중간 · 개인 단계, 7 저장소) · [`aws-3-final-project`](https://github.com/aws-3-final-project) (최종, 4 저장소)
 
 ### CMYK Grayspot Detection System · 2026.03 – 2026.06
 > HP 산학협력 · 인쇄물 Grayspot 결함을 C/M/Y/K × Level 0–5로 분류하는 AI 탐지 시스템 · **R2 Model & Training · SA**
