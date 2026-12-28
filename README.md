@@ -47,7 +47,7 @@
   - CI/CD · GitOps 구축 완료: web · was CI (테스트 · Trivy · GHCR → ECR · ACR, OIDC) → `aws-3-deploy` image.tag 커밋 → ArgoCD App of Apps · sync-wave
   - Redis (Spring Session) · External Secrets · NodePool 분리 (워크로드 AZ a · b, 모니터링 AZ c)
   - 모니터링 (팀): kube-prometheus-stack (Prometheus · Grafana · Alertmanager → Slack) · Fluent Bit → Loki (S3)
-  - Terraform AWS · Azure 6개 스택 state 분리, PR plan → 승인 → Actions apply · 인프라 저장소 커밋 약 **80%** 본인
+  - Terraform AWS · Azure 6개 스택 state 분리, PR plan → 승인 → Actions apply · 브랜치 전략 · CODEOWNERS 직접 수립
   - Azure AKS DR (Pilot Light) 구축 중, RTO/RPO는 목표로 설계
 
 [`kdt-6-aws-3`](https://github.com/kdt-6-aws-3) · [`aws-3-terraform`](https://github.com/aws-3-final-project/aws-3-terraform) · [`aws-3-deploy`](https://github.com/aws-3-final-project/aws-3-deploy) · [`aws-3-was`](https://github.com/aws-3-final-project/aws-3-was) · [`aws-3-web`](https://github.com/aws-3-final-project/aws-3-web)
