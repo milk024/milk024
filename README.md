@@ -20,7 +20,7 @@ AWS 위에서 같은 서비스를 EC2 3-Tier → EKS → GitOps · 멀티클라�
 | **AWS Compute · Network** | ![EC2](https://img.shields.io/badge/EC2-FF9900?logo=amazonec2&logoColor=white) ![ASG](https://img.shields.io/badge/ASG-FF9900) ![ALB · NLB](https://img.shields.io/badge/ALB_·_NLB-8C4FFF) ![EKS Auto Mode](https://img.shields.io/badge/EKS_Auto_Mode-FF9900?logo=amazoneks&logoColor=white) ![VPC](https://img.shields.io/badge/VPC-8C4FFF) ![Route 53](https://img.shields.io/badge/Route_53-8C4FFF?logo=amazonroute53&logoColor=white) |
 | **AWS Data · Security** | ![RDS Multi-AZ](https://img.shields.io/badge/RDS_Multi--AZ-527FFF?logo=amazonrds&logoColor=white) ![RDS Proxy](https://img.shields.io/badge/RDS_Proxy-527FFF) ![S3](https://img.shields.io/badge/S3-569A31?logo=amazons3&logoColor=white) ![ECR](https://img.shields.io/badge/ECR-FF9900) ![IAM · IRSA](https://img.shields.io/badge/IAM_·_IRSA-DD344C) ![Secrets Manager](https://img.shields.io/badge/Secrets_Manager-DD344C) |
 | **AWS Ops · IaC** | ![CloudWatch](https://img.shields.io/badge/CloudWatch-FF4F8B?logo=amazoncloudwatch&logoColor=white) ![SSM](https://img.shields.io/badge/SSM-FF4F8B) ![AWS Backup](https://img.shields.io/badge/AWS_Backup-3F8624) ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?logo=githubactions&logoColor=white) ![Terraform](https://img.shields.io/badge/Terraform-844FBA?logo=terraform&logoColor=white) |
-| **Platform** | ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?logo=kubernetes&logoColor=white) ![Helm](https://img.shields.io/badge/Helm-0F1689?logo=helm&logoColor=white) ![Calico](https://img.shields.io/badge/Calico-FB8C00) ![MetalLB](https://img.shields.io/badge/MetalLB-1E6AA8) ![Envoy](https://img.shields.io/badge/Envoy_Gateway-AC6199?logo=envoyproxy&logoColor=white) ![KServe](https://img.shields.io/badge/KServe-4A6FA5) ![vLLM](https://img.shields.io/badge/vLLM-30A2FF) ![llm-d](https://img.shields.io/badge/llm--d-5A4FCF) |
+| **Platform** | ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?logo=kubernetes&logoColor=white) ![Helm](https://img.shields.io/badge/Helm-0F1689?logo=helm&logoColor=white) ![Calico](https://img.shields.io/badge/Calico-FB8C00) ![MetalLB](https://img.shields.io/badge/MetalLB-1E6AA8) ![Gateway API](https://img.shields.io/badge/Gateway_API-Envoy-AC6199?logo=envoyproxy&logoColor=white) ![KServe](https://img.shields.io/badge/KServe-4A6FA5) ![vLLM](https://img.shields.io/badge/vLLM-30A2FF) ![llm-d](https://img.shields.io/badge/llm--d-5A4FCF) |
 | **Delivery** | ![ArgoCD (GitOps)](https://img.shields.io/badge/Argo_CD-GitOps-EF7B4D?logo=argo&logoColor=white) ![Jenkins](https://img.shields.io/badge/Jenkins-D24939?logo=jenkins&logoColor=white) ![Gitea](https://img.shields.io/badge/Gitea-609926?logo=gitea&logoColor=white) ![Terraform](https://img.shields.io/badge/Terraform-844FBA?logo=terraform&logoColor=white) |
 | **Observability** | ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?logo=prometheus&logoColor=white) ![Alertmanager](https://img.shields.io/badge/Alertmanager-E6522C) ![GPU Operator](https://img.shields.io/badge/NVIDIA_GPU_Operator-DCGM_Exporter-76B900?logo=nvidia&logoColor=white) ![socket.io](https://img.shields.io/badge/자체_대시보드-socket.io-010101?logo=socketdotio&logoColor=white) |
 | **Application** | ![Node.js](https://img.shields.io/badge/Node.js-5FA04E?logo=nodedotjs&logoColor=white) ![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white) ![React](https://img.shields.io/badge/React-087EA4?logo=react&logoColor=white) ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?logo=springboot&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white) ![Y.js](https://img.shields.io/badge/Y.js-30BCED) ![MediaSoup](https://img.shields.io/badge/MediaSoup-1A1A1A) ![Electron](https://img.shields.io/badge/Electron-47848F?logo=electron&logoColor=white) |
@@ -33,14 +33,18 @@ AWS 위에서 같은 서비스를 EC2 3-Tier → EKS → GitOps · 멀티클라�
 ### AWS EC2 3-Tier에서 EKS GitOps · 멀티클라우드 DR까지 · 2026.10 – 진행 중
 > 비트 클라우드 6기 AWS 3팀 · 같은 서비스를 EC2 → 컨테이너 → Kubernetes → EKS + Azure DR로 세 단계에 걸쳐 고도화 · **팀장 · 아키텍처 · GitOps**
 
-- **① 중간 (팀)** EC2 + ASG 3-Tier · 피크 **541.7 RPS** 유지 중 WAS·WEB·DB·AZ 장애 순차 주입 시험 직접 수행 — p95 256ms · RPO 0 · 실패율 **54.2% → 1.23%** 개선
-- **② 개인** 로컬 → Docker → kubeadm → EKS Auto Mode 4단계 이전, 같은 S1–S9 시나리오로 모두 통과 · ADR 24건 · 트러블슈팅 23건
-- **③ 최종 (팀)** 전체 구조 설계 · Route 53 → NLB → Envoy Gateway → WEB · WAS → RDS Proxy (IAM 인증) → RDS Multi-AZ
+- **① 중간 (팀)** VM 기반 3-Tier 설계 — 2개 AZ · 외부 ALB → WEB → 내부 ALB → WAS → RDS Multi-AZ · 피크 **541.7 RPS** 유지 중 WAS·WEB·DB·AZ 장애 순차 주입 시험 직접 수행 — p95 256ms · RPO 0 · 실패율 **54.2% → 1.23%** 개선
+- **② 개인** 아키텍처 · 구축 1인 — 서브넷 public · EKS · RDS 분리, Gateway API 단일 진입점, RDS Proxy로 DB 장애 조치를 앱에서 숨김 · 로컬 → Docker → kubeadm → EKS Auto Mode 4단계 이전, 같은 S1–S9 시나리오로 모두 통과 · ADR 24건 · 트러블슈팅 23건
+- **③ 최종 (팀)** 전체 아키텍처 설계 (GitOps 기반 AWS Primary + Azure Pilot Light) · Route 53 → NLB → Envoy Gateway → WEB · WAS → RDS Proxy (IAM 인증) → RDS Multi-AZ
   - CI/CD · GitOps 구축 완료: web · was CI (테스트 · Trivy · GHCR → ECR · ACR, OIDC) → `aws-3-deploy` image.tag 커밋 → ArgoCD App of Apps · sync-wave
-  - Redis (Spring Session) · External Secrets · NodePool 분리 (워크로드 AZ a · b, 모니터링 AZ c)
+  - 네트워크: app 서브넷 3 AZ (/20) · DB 서브넷 분리 · Interface Endpoint 8종 (ECR · STS · EKS Auth · Logs · SSM 등)으로 NAT 경유 최소화
+  - Redis (Spring Session)로 WAS 무상태화 · External Secrets · NodePool 분리 (워크로드 AZ a · b, 모니터링 AZ c)
   - 모니터링 (팀): kube-prometheus-stack (Prometheus · Grafana · Alertmanager → Slack) · Fluent Bit → Loki (S3)
   - Terraform AWS · Azure 6개 스택 state 분리, PR plan → 승인 → Actions apply · 브랜치 전략 · CODEOWNERS 직접 수립
   - Azure AKS DR (Pilot Light) 구축 중, RTO/RPO는 목표로 설계
+- **단계 전환 이유**
+  - ① → ②: 인스턴스 교체 후 정상화 약 7분 (AMI 기동 + JVM 워밍업) → 배포 · 교체 단위를 Pod로 축소
+  - ② → ③: 수동 `helm upgrade` · `terraform apply`, 리전 장애 대비 없음 → Argo CD · PR 승인 경로 + Azure Pilot Light DR
 - **Well-Architected 관점**
   - 안정성: RDS Multi-AZ · ASG ELB 헬스 체크 · AZ당 1대 이상 — 장애별 영향 31–48초 · RPO 0
   - 보안: 정적 자격 증명 0 — CI는 GitHub OIDC, WAS는 IRSA → RDS Proxy IAM 인증, 비밀은 Secrets Manager
