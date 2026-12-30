@@ -35,7 +35,7 @@ AWS 위에서 같은 서비스를 EC2 3-Tier → EKS → GitOps · 멀티클라�
 
 - **① 중간 (팀)** VM 기반 3-Tier 설계 — 2개 AZ · 외부 ALB → WEB → 내부 ALB → WAS → RDS Multi-AZ · 피크 **541.7 RPS** 유지 중 WAS·WEB·DB·AZ 장애 순차 주입 시험 직접 수행 — p95 256ms · RPO 0 · 실패율 **54.2% → 1.23%** 개선
 - **② 개인** 아키텍처 · 구축 1인 — 서브넷 public · EKS · RDS 분리, Gateway API 단일 진입점, RDS Proxy로 DB 장애 조치를 앱에서 숨김 · 로컬 → Docker → kubeadm → EKS Auto Mode 4단계 이전, 같은 S1–S9 시나리오로 모두 통과 · ADR 24건 · 트러블슈팅 23건
-- **③ 최종 (팀)** 전체 아키텍처 설계 (GitOps 기반 AWS Primary + Azure Pilot Light) · Route 53 → NLB → Envoy Gateway → WEB · WAS → RDS Proxy (IAM 인증) → RDS Multi-AZ
+- **③ 최종 (팀)** 전체 아키텍처 설계 (GitOps 기반 AWS Primary + Azure Pilot Light) · Route 53 → NLB → Envoy Gateway → WEB · WAS → RDS Multi-AZ
   - CI/CD · GitOps 구축 완료: web · was CI (테스트 · Trivy · GHCR → ECR · ACR, OIDC) → `aws-3-deploy` image.tag 커밋 → ArgoCD App of Apps · sync-wave
   - 네트워크: app 서브넷 3 AZ (/20) · DB 서브넷 분리 · Interface Endpoint 8종 (ECR · STS · EKS Auth · Logs · SSM 등)으로 NAT 경유 최소화
   - Redis (Spring Session)로 WAS 무상태화 · External Secrets · NodePool 분리 (워크로드 AZ a · b, 모니터링 AZ c)
@@ -47,7 +47,7 @@ AWS 위에서 같은 서비스를 EC2 3-Tier → EKS → GitOps · 멀티클라�
   - ② → ③: 수동 `helm upgrade` · `terraform apply`, 리전 장애 대비 없음 → Argo CD · PR 승인 경로 + Azure Pilot Light DR
 - **Well-Architected 관점**
   - 안정성: RDS Multi-AZ · ASG ELB 헬스 체크 · AZ당 1대 이상 — 장애별 영향 31–48초 · RPO 0
-  - 보안: 정적 자격 증명 0 — CI는 GitHub OIDC, WAS는 IRSA → RDS Proxy IAM 인증, 비밀은 Secrets Manager
+  - 보안: 저장소 내 자격 증명 0 — CI는 GitHub OIDC, Pod는 EKS Pod Identity, DB 비밀은 RDS 관리형 Secret(90일 자동 교체)을 External Secrets로 주입
   - 운영 우수성: Terraform 12개 스택 PR plan → 승인 → apply, 앱은 Argo CD 동기화, 콘솔 직접 수정 금지
 
 [`kdt-6-aws-3`](https://github.com/kdt-6-aws-3) (중간 · 개인 단계, 7 저장소) · [`aws-3-final-project`](https://github.com/aws-3-final-project) (최종, 4 저장소)
