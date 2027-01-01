@@ -62,7 +62,7 @@
 - Redis 세션으로 WAS 무상태화 · 워크로드(AZ a · b) / 모니터링(AZ c) NodePool 분리
 - 앱 CI → `aws-3-deploy` → Argo CD GitOps 구축 (Actions는 클러스터 미접근)
 - Terraform 12개 스택 · 브랜치 전략 · CODEOWNERS · plan → 승인 → apply 워크플로 수립
-- Azure AKS DR (Pilot Light) 구축 완료 · Route 53 장애 조치 · 모니터링 스택은 팀 공동 구축
+- Azure AKS DR (Pilot Light) 구축 완료 · 장애 감지 → 관리자 승인 후 전환 · 모니터링 스택은 팀 공동 구축
 
 **성과**
 - **안정성** · 541.7 RPS 부하 중 WAS · WEB · DB · AZ 장애 모두 **1분 안에 자동 복구** · RPO **0** · p95 **256ms**
@@ -72,8 +72,8 @@
 
 [`kdt-6-aws-3`](https://github.com/kdt-6-aws-3) (중간 · 개인 단계, 7 저장소) · [`aws-3-final-project`](https://github.com/aws-3-final-project) (최종, 4 저장소)
 
-### 2. GPU 기반 Kubernetes 플랫폼 구축·운영 · 2026.06 – 운영 중
-> 대학혁신지원사업 · **인프라 총괄 (Admin, 1인)** · 128 thread · 512 GB · L40S ×4 · AI 문서작성 RAG 시스템, API 가상 키 발급 시스템이 운영되는 GPU 클러스터
+### 2. GPU 기반 Kubernetes 플랫폼 구축·운영 · 2026.06 – 현재 (운영 중)
+> 대학혁신지원사업 **(현행 사업)** · **인프라 총괄 (Admin, 1인)** · 128 thread · 512 GB · L40S ×4 · AI 문서작성 RAG 시스템, API 가상 키 발급 시스템이 운영되는 GPU 클러스터
 
 2개 개발팀이 인프라 담당자 없이 스스로 배포하는 셀프서비스 플랫폼이 목표 · 단일 랙 제약으로 1단계 단일 노드 PoC를 1주 안에 구축, 멀티 노드 HA는 2단계로 설계
 
